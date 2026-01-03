@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>House Price Prediction</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+    <div class="container">
+        <h1>🏠 House Price Prediction</h1>
+        <p class="subtitle">Machine Learning Regression Model</p>
+
+        <form action="/predict" method="post">
+            <label>Area (sq ft)</label>
+            <input type="number" name="area" placeholder="Enter area" required>
+
+            <label>Bedrooms</label>
+            <input type="number" name="bedrooms" placeholder="Enter bedrooms" required>
+
+            <button type="submit">Predict Price</button>
+        </form>
+
+        {% if result %}
+            <div class="result">
+                <h3>Predicted Price</h3>
+                <p>{{ result }}</p>
+            </div>
+        {% endif %}
+
+        {% if error %}
+            <div class="error">
+                {{ error }}
+            </div>
+        {% endif %}
+    </div>
+
+    <footer>
+        <p>Task 1 – Regression | Built with Flask & Scikit-Learn</p>
+    </footer>
+
+</body>
+</html>
